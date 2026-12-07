@@ -1,0 +1,79 @@
+{
+  "paper_title": "Decoupling Actions from Switches in Recurring Stochastic Bandits: Minimax Theory, Compromise-Resistant Active Sets, and Two-Rate Bayesian Consolidation",
+  "tier1": {
+    "heldout_seeds": [11, 22, 33, 44, 55],
+    "validation_seeds": [711, 722, 733],
+    "compromise": {
+      "horizon": 200000,
+      "switches": 400,
+      "actions": [16, 64],
+      "modes": ["exact-L", "iid-mixture"]
+    },
+    "sweeps": {
+      "horizon": 100000,
+      "regimes": 2,
+      "A_sweep": {"A": [8, 32, 128], "K": 101},
+      "K_sweep": {"K": [17, 65, 257], "A": 64},
+      "schedules": ["balanced", "dyadic", "late"],
+      "gaps": ["fixed", "shrinking"]
+    },
+    "offset_and_dec": {
+      "offset_horizon": 64500,
+      "offset_segments": 129,
+      "offset_M_values": [4, 8, 16, 32],
+      "dec_M": 4,
+      "dec_A": 16,
+      "dec_L": 128,
+      "dec_lambda_grid": [0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0]
+    },
+    "single_rate_grid_gamma_T": ["0.25*M", "M", "sqrt(M*L)", "L", "2*L"],
+    "vmat_audit_configs": {
+      "A_M_L": [[100, 5, 200], [16, 2, 50]],
+      "T_values": [100000, 1000000, 100000000, 10000000000, 1000000000000]
+    }
+  },
+  "tier2": {
+    "datasets": ["movielens", "kuairec"],
+    "horizon": 100000,
+    "heldout_seeds": [1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110],
+    "validation_seeds": [2101, 2102, 2103],
+    "kmeans_seed": 1729,
+    "headline": {"M": 5, "A": 100, "L": 200, "streams": ["closed", "open"]},
+    "movielens_A_sweep": [10, 25, 50, 100, 200],
+    "kuairec_A_sweep": [10, 25, 50, 100],
+    "additional_settings": [{"M": 5, "A": 100, "L": 50}, {"M": 8, "A": 100, "L": 200}],
+    "filter_defaults": {"capacity": "max(8, M)", "promotion_mass": 0.60, "promotion_floor": 8},
+    "single_rate_grid_gamma_T": ["0.25*M", "0.5*M", "M", "sqrt(M*L)", "0.5*L", "L", "2*L"],
+    "misspecification_multipliers": {"L_hat": [0.25, 1.0, 4.0], "M_hat": [0.5, 1.0, 2.0]},
+    "capacity_ablation": [5, 8, 16]
+  },
+  "tier3a": {
+    "datasets": ["cifar100_resnet50", "cifar100_vit_b16", "imagenet_r_vit_b16"],
+    "horizon": 40000,
+    "switches": 80,
+    "regimes": 5,
+    "actions": 20,
+    "feature_dim": 33,
+    "promotion_floor": 8,
+    "capacity": 8,
+    "heldout_seeds": [3501, 3502, 3503, 3504, 3505],
+    "validation_seeds": [3401, 3402],
+    "cyclic_offsets": [1, 5, 9, 13, 17],
+    "reward_probs": {"correct": 0.85, "wrong": 0.10}
+  },
+  "tier3b": {
+    "datasets": ["cifar100_resnet50", "cifar100_vit_b16"],
+    "horizon": 100000,
+    "switches": 100,
+    "regimes": 5,
+    "actions": 20,
+    "feature_dim": 33,
+    "main_promotion_floor": 132,
+    "ablation_promotion_floors": [8, 132],
+    "capacity": 8,
+    "sw_linucb_window": 813,
+    "heldout_seeds": [4501, 4502, 4503, 4504, 4505],
+    "validation_seeds": [4401, 4402],
+    "single_rate_grid_gamma_T": [1.25, 2.5, 5.0, 22.360679774997898, 50.0, 100.0, 200.0]
+  }
+}

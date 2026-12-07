@@ -1,0 +1,9 @@
+library_key,library_name,mean_formula,d0_hat,dec_diagnostic,known_prototype_mts_mean_regret
+common_optimum,Common optimum,0.35 + 0.09*sin(0.7*a + r) + 0.40*1{a=0},0.000000,0.00,0.00
+two_optima,Two optima,0.45 + 0.14*1{a=floor(r/2)} + 0.026*cos(a + r),0.123142,2905.70,1499.12
+strong_disjoint,Strong disjoint,0.38 + 0.40*1{a=r},0.349712,4896.69,1981.76
+weak_disjoint,Weak disjoint,0.50 + 0.055*1{a=r},0.368828,5028.73,2396.96
+overlapping_peaks,Overlapping peaks,0.36 + 0.26*exp(-((a - 2*r - 3)/3)^2),0.190052,3609.80,2951.80
+compromise,Compromise,0.32 + 0.32*1{a=r} + 0.27*1{a=6},0.200000,3703.07,2387.46
+informative_sensors,Informative sensors,"0.38 + 0.19*1{a=r} + c_{r,a} (c=0 for a<8; +0.15 if a+r=0 mod 4 else -0.19)",0.350469,4901.98,3241.44
+asymmetric,Asymmetric,0.33 + 0.055*sin(0.7*a + 0.9*r) + (0.12 + 0.055*r)*1{a=r+2},0.318711,4674.61,2972.37

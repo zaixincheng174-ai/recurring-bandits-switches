@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or experimental artifacts, please cite the accompanying manuscript."
+type: software
+title: "Decoupling Actions from Switches in Recurring Stochastic Bandits: Minimax Theory, Compromise-Resistant Active Sets, and Two-Rate Bayesian Consolidation"
+authors:
+  - family-names: Cheng
+    given-names: Zaixin
+    email: zche585@uwo.ca
+    affiliation: "Department of Computer Science, Western University, London, ON, Canada"
+repository-code: "https://github.com/zaixincheng174-ai/recurring-bandits-switches"
+url: "https://github.com/zaixincheng174-ai/recurring-bandits-switches"
+license: MIT
+keywords:
+  - non-stationary bandits
+  - recurring regimes
+  - minimax regret
+  - active-set tracking
+  - Bayesian filtering
+preferred-citation:
+  type: article
+  title: "Decoupling Actions from Switches in Recurring Stochastic Bandits: Minimax Theory, Compromise-Resistant Active Sets, and Two-Rate Bayesian Consolidation"
+  authors:
+    - family-names: Cheng
+      given-names: Zaixin
+      affiliation: "Department of Computer Science, Western University"
+  journal: "Journal of Machine Learning Research (submitted)"
+  year: 2026
+  url: "https://github.com/zaixincheng174-ai/recurring-bandits-switches"
